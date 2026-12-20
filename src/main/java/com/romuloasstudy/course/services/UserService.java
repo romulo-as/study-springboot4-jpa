@@ -3,7 +3,6 @@ package com.romuloasstudy.course.services;
 import java.util.List;
 import java.util.Optional;
 
-import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 
 import com.romuloasstudy.course.entities.User;
@@ -12,8 +11,11 @@ import com.romuloasstudy.course.repositories.UserRepository;
 @Service
 public class UserService {
 
-	@Autowired
-	private UserRepository repository;
+	private final UserRepository repository;
+
+	UserService(UserRepository repository) {
+		this.repository = repository;
+	}
 	
 	public List<User> findAll() {
 		return repository.findAll();
