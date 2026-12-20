@@ -2,6 +2,7 @@ package com.romuloasstudy.course.resources;
 
 import java.util.List;
 
+import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PathVariable;
@@ -15,12 +16,9 @@ import com.romuloasstudy.course.services.UserService;
 @RequestMapping(value = "/users")
 public class UserResource {
 
-	private final UserService service;
+	@Autowired
+	private UserService service;
 
-	UserResource(UserService service) {
-		this.service = service;
-	}
-	
 	@GetMapping
 	public ResponseEntity<List<User>> findAll() {
 		List<User> list = service.findAll();
